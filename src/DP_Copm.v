@@ -1,0 +1,301 @@
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_2to1_1bit(out, inA, inB, sel);
+
+	output   out;
+
+	input    inA;
+	input    inB;
+	input    sel;
+	reg out;
+	/* Fill in the implementation here ... */ 
+	always@(inA,inB,sel) begin
+		if (sel == 0) begin
+			out <= inA;
+		end
+		else begin
+			out <= inB;
+		end
+	end
+
+
+endmodule
+
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - sign_extension.v
+// Description - Extends a 16-Bit input number to produce a 32-Bit output 
+// number.
+////////////////////////////////////////////////////////////////////////////////
+
+module sign_extension(out, in,ExtendSign);
+
+    /* A 32-Bit output word */
+    output  [31:0] out;
+    
+    /* A 16-Bit input word */
+    input   [15:0] in;
+	 input ExtendSign;
+	 reg [31:0] out;
+
+    /* Fill in the implementation here... */ 
+    always@(in,ExtendSign)
+	 begin
+		if (ExtendSign == 0) begin
+			out <= {16'h0000 , in};
+		end else begin
+			if (in[15]==1)
+			begin
+			  out <= {16'hffff , in};
+			end
+			else 
+			begin
+			  out <= in;
+			end
+		end
+
+	 end
+endmodule
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_2to1_5bit(out, inA, inB, sel);
+
+    output  [4:0] out;
+    
+    input   [4:0] inA;
+    input   [4:0] inB;
+    input          sel;
+	reg [4:0]out;
+    /* Fill in the implementation here ... */ 
+	 always@(inA,inB,sel)
+	 begin
+    if (sel == 0)
+	 begin
+	   out <= inA;
+	 end
+	 else 
+	 begin
+      out <= inB;
+	 end
+	 end
+	 
+
+endmodule
+
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_2to1_32bit(out, inA, inB, sel);
+
+    output  [31:0] out;
+    
+    input   [31:0] inA;
+    input   [31:0] inB;
+    input          sel;
+	reg [31:0]out;
+    /* Fill in the implementation here ... */ 
+	 always@(inA,inB,sel)
+	 begin
+    if (sel == 0)
+	 begin
+	   out <= inA;
+	 end
+	 else 
+	 begin
+      out <= inB;
+	 end
+	 end
+	 
+
+endmodule
+
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_4to1_5bit(out, inA, inB, inC, inD, sel);
+
+    output  [4:0] out;
+    
+    input   [4:0] inA,inB, inC, inD;
+    input   [1:0]  sel;
+	reg [4:0]out;
+    /* Fill in the implementation here ... */ 
+	 always@(inA,inB,inC, inD,sel)
+	 begin
+		case (sel) 
+			0:
+				out <= inA;
+			1:
+				out <= inB;
+			2:
+				out <= inC;
+			3:
+				out <= inD;
+		endcase
+	 end
+	 
+
+endmodule
+
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_4to1_32bit(out, inA, inB, inC, inD, sel);
+
+    output  [31:0] out;
+    
+    input   [31:0] inA,inB, inC, inD;
+    input   [1:0]  sel;
+	reg [31:0]out;
+    /* Fill in the implementation here ... */ 
+	 always@(inA,inB,inC, inD,sel)
+	 begin
+		case (sel) 
+			0:
+				out <= inA;
+			1:
+				out <= inB;
+			2:
+				out <= inC;
+			3:
+				out <= inD;
+		endcase
+	 end
+	 
+
+endmodule
+
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_8to1_32bit(out, inA, inB, inC, inD,inE,inF,inG,inH, sel);
+
+    output  [31:0] out;
+    
+    input   [31:0] inA,inB, inC, inD,inE,inF,inG,inH;
+    input   [2:0]  sel;
+	reg [31:0]out;
+    /* Fill in the implementation here ... */ 
+	 always@(inA,inB,inC, inD,inE,inF,inG,inH,sel)
+	 begin
+		case (sel) 
+			0:
+				out <= inA;
+			1:
+				out <= inB;
+			2:
+				out <= inC;
+			3:
+				out <= inD;
+			4:
+				out <= inE;
+			5:
+				out <= inF;
+			6:
+				out <= inG;
+			7:
+				out <= inH;
+		endcase
+	 end
+	 
+
+endmodule
+
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// ECE369 - Computer Architecture
+// Laboratory 1
+// Module - mux_2to1_32bit.v
+// Description - Performs signal multiplexing between 2 32-Bit words.
+////////////////////////////////////////////////////////////////////////////////
+
+module mux_16to1_32bit(out, in0, in1, in2, in3,in4,in5,in6,in7,in8, in9, in10, in11,in12,in13,in14,in15, sel);
+
+    output  [31:0] out;
+    
+    input   [31:0] in0, in1, in2, in3,in4,in5,in6,in7,in8, in9, in10, in11,in12,in13,in14,in15;
+    input   [3:0]  sel;
+	reg [31:0]out;
+    /* Fill in the implementation here ... */ 
+	 always@(in0, in1, in2, in3,in4,in5,in6,in7,in8, in9, in10, in11,in12,in13,in14,in15,sel)
+	 begin
+		case (sel) 
+			0:
+				out <= in0;
+			1:
+				out <= in1;
+			2:
+				out <= in2;
+			3:
+				out <= in3;
+			4:
+				out <= in4;
+			5:
+				out <= in5;
+			6:
+				out <= in6;
+			7:
+				out <= in7;
+			8:
+				out <= in8;
+			9:
+				out <= in9;
+			10:
+				out <= in10;
+			11:
+				out <= in11;
+			12:
+				out <= in12;
+			13:
+				out <= in13;
+			14:
+				out <= in14;
+			15:
+				out <= in15;
+		endcase
+	 end
+	 
+
+endmodule
